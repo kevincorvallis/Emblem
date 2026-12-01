@@ -6,15 +6,25 @@ Custom icons for your Finder sidebar folders.
 ![Swift](https://img.shields.io/badge/Swift-5.9-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-macOS shows every sidebar Favorite with the same generic folder icon. Emblem lets you pick any SF Symbol (or import your own) for each folder — so `~/Projects` gets a hammer, `~/Music` gets a waveform, and your sidebar finally tells folders apart at a glance.
+macOS shows every sidebar Favorite with the same generic folder icon. Emblem lets you pick an SF Symbol or import your own icon for each folder. Give `~/Projects` a hammer and `~/Music` a waveform to tell them apart at a glance.
 
 ## How it works
 
-macOS has no supported API for sidebar folder icons. Emblem uses the same proven trick as [SidebarFavorites](https://github.com/ivg-design/SidebarFavorites): it generates one tiny background app per favorite, each embedding a Finder Sync extension whose `CFBundleSymbolName` supplies the icon. Emblem generates, signs, and registers these apps for you, and walks you through the two manual steps macOS requires (enabling the extension, dragging the folder in). See [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) for details.
+macOS has no supported API for sidebar folder icons. Like [SidebarFavorites](https://github.com/ivg-design/SidebarFavorites), Emblem generates one background app per favorite. Each app embeds a Finder Sync extension whose `CFBundleSymbolName` supplies the icon. Emblem generates, signs, and registers these apps for you. It then guides you through enabling the extension and dragging the folder into the sidebar. See [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) for details.
 
 The generated apps are self-sufficient — Emblem doesn't need to stay running.
 
 ## Install
+
+### Homebrew
+
+Requires macOS 14 or later:
+
+```sh
+brew install --cask kevincorvallis/tap/emblem
+```
+
+The current release includes a signed, notarized app.
 
 ### Build from source
 
@@ -28,19 +38,22 @@ xcodebuild -scheme Emblem -configuration Release build
 # Product: DerivedData .../Release/Emblem.app — copy to /Applications
 ```
 
-### DMG / Homebrew
+### Download
 
-Tagged releases build a DMG via GitHub Actions (ad-hoc signed: right-click → Open on first launch). A Homebrew cask definition lives in `packaging/emblem.rb`.
+Download the DMG from [Releases](https://github.com/kevincorvallis/Emblem/releases/latest), then move Emblem into Applications. Tagged releases build a DMG through GitHub Actions. The [Homebrew tap](https://github.com/kevincorvallis/homebrew-tap) pins each download and its checksum.
 
 ## Usage
 
 1. **Add a favorite** — click `+` or drag a folder from Finder onto the window.
 2. **Pick an icon** — search the full SF Symbols catalog, or import an SF Symbol template SVG.
-3. **Follow the setup steps** — Emblem generates and signs the icon app, deep-links you to System Settings to enable the extension (and auto-detects when you do), shows you exactly what to drag where, and restarts Finder.
+3. **Follow the setup steps** to enable the icon extension, add the folder, and restart Finder.
 
 ### Custom SVG icons
 
-Export a blank SF Symbol template from the add sheet, draw your glyph inside the Regular-S guides in a single color, set a symbol name in the `descriptive-name` field, and import it back.
+1. Export a blank SF Symbol template from the add sheet.
+2. Draw your glyph inside the Regular-S guides in a single color.
+3. Set a symbol name in the `descriptive-name` field.
+4. Import the template into Emblem.
 
 ## Limitations (macOS, not Emblem)
 
